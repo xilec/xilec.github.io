@@ -6,7 +6,7 @@
     <title>RuVox — быстрая озвучка русских текстов, локально</title>
     <meta
       name="description"
-      content="RuVox — desktop-приложение для быстрого прослушивания текстов и статей на русском языке. Локально, без GPU и облака: три TTS-движка и нормализация английских терминов, кода, чисел и ссылок."
+      content="RuVox — desktop-приложение для быстрого прослушивания текстов и статей на русском языке. Локально, без GPU и облака: TeraTTSv2, GigaEdge и Silero Native, нормализация английских терминов, кода, чисел и ссылок."
     />
     <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
     <script>
@@ -27,7 +27,7 @@
     <meta property="og:title" content="RuVox — быстрая озвучка русских текстов, локально" />
     <meta
       property="og:description"
-      content="Прослушать статью вместо чтения: локальный синтез речи для русского языка, нормализация английских терминов и кода, подсветка читаемого слова."
+      content="Прослушать статью вместо чтения: локальный синтез речи для русского языка на TeraTTSv2, GigaEdge и Silero Native, нормализация английских терминов и кода, подсветка читаемого слова."
     />
     <meta property="og:image" content="https://xilec.github.io/RuVox/assets/screenshot.png" />
   </head>
@@ -74,7 +74,7 @@
         </div>
         <ul class="badges">
           <li>Windows 10/11 и Linux</li>
-          <li>Три TTS-движка</li>
+          <li>Три встроенных TTS-движка</li>
           <li>Модели скачиваются по запросу</li>
         </ul>
       </section>
@@ -83,16 +83,34 @@
         <img
           class="shot"
           src="assets/screenshot.png"
-          width="1440"
-          height="950"
-          alt="Окно RuVox: очередь записей слева, текст статьи с подсвеченным словом и панель воспроизведения сверху"
+          width="1400"
+          height="870"
+          alt="Окно RuVox: очередь записей слева, статья «Тёмная сторона инлайнинга и мономорфизации» справа и панель воспроизведения сверху"
         />
+      </section>
+
+      <section class="wrap section" id="how">
+        <h2>Как это работает</h2>
+        <div class="steps">
+          <article class="step">
+            <h3>Вставьте текст</h3>
+            <p>Из буфера обмена, файла или по ссылке: формат и кодировка определяются автоматически.</p>
+          </article>
+          <article class="step">
+            <h3>Проверьте, как это прозвучит</h3>
+            <p>Предпросмотр показывает нормализованный текст рядом с оригиналом — до синтеза.</p>
+          </article>
+          <article class="step">
+            <h3>Слушайте и сверяйтесь</h3>
+            <p>Синтез идёт в фоне, текущее слово подсвечивается в тексте.</p>
+          </article>
+        </div>
       </section>
 
       <section class="wrap section" id="samples">
         <h2>Примеры озвучки</h2>
         <p class="section-lead">
-          Один и тот же фрагмент технической статьи, прочитанный тремя движками. Аудио
+          Один и тот же фрагмент технической статьи, прочитанный разными движками и голосами. Аудио
           загружается только после нажатия кнопки воспроизведения.
         </p>
 
@@ -111,11 +129,44 @@
         <div class="samples">
           <article class="sample">
             <div class="sample-head">
-              <h3>Piper</h3>
-              <span class="voice">голос «Руслан»</span>
+              <h3>TeraTTSv2</h3>
+              <span class="voice">голос «ru_m5», по умолчанию</span>
             </div>
-            <audio controls preload="metadata" src="assets/samples/piper-ruslan.wav"></audio>
-            <a class="sample-dl" href="assets/samples/piper-ruslan.wav" download
+            <audio controls preload="metadata" src="assets/samples/teratts-ru_m5.wav"></audio>
+            <a class="sample-dl" href="assets/samples/teratts-ru_m5.wav" download
+              >Скачать WAV</a
+            >
+          </article>
+
+          <article class="sample">
+            <div class="sample-head">
+              <h3>TeraTTSv2</h3>
+              <span class="voice">голос «ru_f1»</span>
+            </div>
+            <audio controls preload="metadata" src="assets/samples/teratts-ru_f1.wav"></audio>
+            <a class="sample-dl" href="assets/samples/teratts-ru_f1.wav" download
+              >Скачать WAV</a
+            >
+          </article>
+
+          <article class="sample">
+            <div class="sample-head">
+              <h3>GigaEdge</h3>
+              <span class="voice">голос «Женский»</span>
+            </div>
+            <audio controls preload="metadata" src="assets/samples/gigaedge-female.wav"></audio>
+            <a class="sample-dl" href="assets/samples/gigaedge-female.wav" download
+              >Скачать WAV</a
+            >
+          </article>
+
+          <article class="sample">
+            <div class="sample-head">
+              <h3>GigaEdge</h3>
+              <span class="voice">голос «Мужской»</span>
+            </div>
+            <audio controls preload="metadata" src="assets/samples/gigaedge-male.wav"></audio>
+            <a class="sample-dl" href="assets/samples/gigaedge-male.wav" download
               >Скачать WAV</a
             >
           </article>
@@ -146,6 +197,12 @@
             >
           </article>
         </div>
+
+        <p class="section-note">
+          Движки встроены в приложение и работают на ONNX Runtime. TeraTTSv2 — по умолчанию:
+          44,1 кГц и бандл ~410 МБ; GigaEdge — 24 кГц, два голоса и ~220 МБ; Silero Native —
+          самый быстрый и лёгкий, ~230 МБ. Модель скачивается один раз по запросу.
+        </p>
       </section>
 
       <section class="wrap section" id="normalization">
@@ -177,6 +234,18 @@
             <span>двенадцатое мая две тысячи двадцать четвёртого года</span>
           </div>
           <div class="norm-row">
+            <code>в 2024 году</code>
+            <span>в две тысячи двадцать четвёртом году</span>
+          </div>
+          <div class="norm-row">
+            <code>10 000 рублей</code>
+            <span>десять тысяч рублей</span>
+          </div>
+          <div class="norm-row">
+            <code>1,5 кг</code>
+            <span>полтора килограмма</span>
+          </div>
+          <div class="norm-row">
             <code>user@example.com</code>
             <span>юзер собака экзампл точка ком</span>
           </div>
@@ -191,8 +260,9 @@
         </div>
         <p class="section-note">
           Блоки кода по умолчанию заменяются фразой «далее следует пример кода на пайтон», в режиме
-          «Читать полностью» проговариваются целиком. Результат видно в диалоге предпросмотра до
-          синтеза: слева оригинал, справа то, что будет прочитано вслух.
+          «Читать полностью» TeraTTSv2 читает блок сам, остальные движки проговаривают его целиком.
+          Результат видно в диалоге предпросмотра до синтеза: слева оригинал, справа то, что будет
+          прочитано вслух.
         </p>
       </section>
 
@@ -200,21 +270,34 @@
         <h2>Возможности</h2>
         <ul class="features">
           <li>
+            <strong>Предпросмотр до синтеза.</strong> Слева оригинал, справа то, что будет
+            прочитано вслух: видно, как движок прочитает термин, число или ссылку, и текст можно
+            поправить до записи.
+          </li>
+          <li>
             <strong>Сверка с текстом.</strong> Синхронная подсветка читаемого слова: непонятный на
             слух фрагмент можно тут же уточнить по оригиналу.
           </li>
           <li>
-            <strong>Словарь произношения.</strong> Слово, которое движок читает неверно, можно
-            переучить: замена задаётся в настройках (<code>IPv6</code> → «айпи ви шесть»), а из
-            диалога предпросмотра слово добавляется кнопкой «В словарь». Замена не зависит от
-            регистра и работает в прозе, идентификаторах кода, ссылках и блоках кода, перекрывая
-            встроенные таблицы; словарь хранится в TOML-файле, который можно править руками, и
-            импортируется/экспортируется.
+            <strong>Словарь произношения.</strong> Слово, которое движок читает неверно, легко
+            переучить: выделите его в тексте и выберите «В словарь», задайте замену и ударение
+            знаком <code>+</code> — и сразу послушайте результат, не создавая запись. Замены бывают
+            общими или под конкретный движок; словарь понимает формы слова, хранится в TOML-файле и
+            поддерживает импорт и экспорт.
+          </li>
+          <li>
+            <strong>Чтение английского текста.</strong> Английские слова и целые вставки можно
+            читать голосом движка или через русскую транслитерацию по правилам RuVox; режим
+            «Авто», «Нативно» или «По-русски» применяется к следующему синтезу без перезапуска.
+          </li>
+          <li>
+            <strong>Акцентуатор для TeraTTSv2.</strong> Необязательный компонент RUAccent заметно
+            улучшает расстановку ударений в русском тексте.
           </li>
           <li>
             <strong>Markdown и HTML.</strong> Формат источника определяется автоматически: из HTML
             извлекается читаемый текст, разметка Markdown обрабатывается по смыслу, а не зачитывается
-            посимвольно.
+            посимвольно; картинки с относительными путями сохраняются вместе с текстом.
           </li>
           <li>
             <strong>Импорт из файлов и по ссылке.</strong> Drag-n-drop <code>.txt</code>,
@@ -222,16 +305,24 @@
             другие) определяется автоматически, с ручным переопределением.
           </li>
           <li>
-            <strong>Mermaid-диаграммы.</strong> В интерфейсе рисуются, в озвучке заменяются фразой
-            «Тут мермэйд диаграмма».
+            <strong>Очередь как рабочая поверхность.</strong> Синтез в фоне, стадия и оставшееся
+            время на карточке, отмена, повтор после ошибки, перегенерация и поиск по очереди.
+          </li>
+          <li>
+            <strong>Чтение под свой экран.</strong> Ширина колонки и масштаб текста 80–200 %;
+            заголовок и заметку к записи можно править прямо в окне.
           </li>
           <li>
             <strong>Экспорт аудио.</strong> «Сохранить аудио как…» — WAV или Ogg Opus; параметры
-            записи (движок, голос, настройки) видны в контекстном меню очереди.
+            записи (движок, голос, настройки, тайминги) видны в контекстном меню очереди.
           </li>
           <li>
             <strong>Скорость до 3×.</strong> Сохраняется между запусками; системный трей,
             уведомления и интерфейс на русском и английском.
+          </li>
+          <li>
+            <strong>Модели и обновления.</strong> Бандлы скачиваются по запросу, в диалоге моделей
+            видны измеренное качество, скорость и размер; приложение обновляется само.
           </li>
         </ul>
       </section>
@@ -268,20 +359,28 @@
           </article>
         </div>
         <p class="section-note">
-          Голосовая модель движка скачивается по запросу при первом использовании (для Silero Native
-          — бандл ~230 МБ). Нужны Windows 10 22H2+ / 11 (x86_64) либо Linux с X11 или Wayland
-          (Ubuntu 24.04+, Debian 13+, Fedora 40+, Arch).
+          Модель движка скачивается по запросу: бандл TeraTTSv2 (~410 МБ) предлагается при первом
+          запуске, бандлы GigaEdge (~220 МБ) и Silero Native (~230 МБ) — в «Настройках» → «Движок и
+          голос». Нужны Windows 10 22H2+ / 11 (x86_64) либо Linux с X11 или Wayland (Ubuntu 24.04+,
+          Debian 13+, Fedora 40+, Arch).
         </p>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="wrap footer-inner">
-        <span>RuVox — код под GPL-3.0, голосовая модель Silero Native — CC BY-NC-SA 4.0.</span>
+        <span>
+          RuVox — код под GPL-3.0. Голосовые модели: TeraTTSv2 (Open RAIL-M; «Text-to-speech
+          powered by TeraTTSv2 by TeraSpace»), GigaEdge TTS (MIT / Apache-2.0 / CC BY-SA 4.0;
+          «Text-to-speech powered by GigaEdge TTS by Giga»), Silero Native (CC BY-NC-SA 4.0).
+        </span>
         <nav>
           <a href="https://github.com/xilec/RuVox">GitHub</a>
           <a href="https://github.com/xilec/RuVox/releases">Releases</a>
           <a href="https://github.com/xilec/RuVox/issues">Issues</a>
+          <a href="https://huggingface.co/TeraSpace/TeraTTSv2">TeraTTSv2</a>
+          <a href="https://huggingface.co/ai-sage/GigaEdge-Models">GigaEdge TTS</a>
+          <a href="https://github.com/snakers4/silero-models">Silero</a>
         </nav>
       </div>
     </footer>

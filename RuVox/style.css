@@ -458,6 +458,31 @@ code {
   color: var(--muted);
 }
 
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.step {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  padding: 18px 20px;
+}
+
+.step h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.step p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
 /* Narrow screens */
 
 @media (max-width: 640px) {
@@ -488,5 +513,9 @@ code {
   .sample-head {
     flex-direction: column;
     gap: 2px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
   }
 }
